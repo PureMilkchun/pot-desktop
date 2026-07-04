@@ -10,6 +10,7 @@ mod hotkey;
 mod lang_detect;
 mod screenshot;
 mod server;
+mod stream_http;
 mod system_ocr;
 mod tray;
 mod updater;
@@ -25,6 +26,7 @@ use log::info;
 use once_cell::sync::OnceCell;
 use screenshot::screenshot;
 use server::*;
+use stream_http::stream_http;
 use std::sync::Mutex;
 use system_ocr::*;
 use tauri::api::notification::Notification;
@@ -147,7 +149,8 @@ fn main() {
             local,
             install_plugin,
             font_list,
-            aliyun
+            aliyun,
+            stream_http
         ])
         .on_system_tray_event(tray_event_handler)
         .build(tauri::generate_context!())

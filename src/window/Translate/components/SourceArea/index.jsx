@@ -193,8 +193,13 @@ export default function SourceArea(props) {
             let data = await func(sourceText, ttsPluginInfo.language[detected], {
                 config: pluginConfig,
                 utils,
+                startPcm16Stream: speak.startPcm16Stream,
+                speakPcm16Chunk: speak.playPcm16Chunk,
+                stopPcm16Stream: speak.stopPcm16Stream,
             });
-            speak(data);
+            if (data) {
+                speak(data);
+            }
         } else {
             if (!(detected in builtinTtsServices[getServiceName(instanceKey)].Language)) {
                 throw new Error('Language not supported');
